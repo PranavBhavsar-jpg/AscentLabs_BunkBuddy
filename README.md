@@ -84,7 +84,9 @@ Then visit `http://localhost:8000` in your browser.
 
 > Add screenshots of your live BunkBuddy dashboard here after capturing them.
 
-| Desktop Dashboard | Mobile View | Multi-Subject Tracker |
+| Desktop Dashboard | Calculation | Multi-Subject Tracker |
 | :---: | :---: | :---: |
-| *<img width="1124" height="634" alt="image" src="https://github.com/user-attachments/assets/3b9bff8c-3c7f-4527-b1d1-0413859a6963" />
- (`docs/desktop.png`)* | *Screenshot placeholder (`docs/mobile.png`)* | *Screenshot placeholder (`docs/tracker.png`)* |
+| <img width="1031" height="672" alt="image" src="https://github.com/user-attachments/assets/4e4583e5-a52b-4a64-aa8f-f9680140f446" />
+ | <img width="1111" height="503" alt="image" src="https://github.com/user-attachments/assets/7d9d46bd-9e27-470e-861e-e1d48648a30d" />
+ | <img width="1051" height="660" alt="image" src="https://github.com/user-attachments/assets/a1897e09-2f41-4a92-8da7-16c90dc62bc7" />
+ |
