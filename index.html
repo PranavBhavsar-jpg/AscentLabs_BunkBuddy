@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BunkBuddy is a smart student attendance calculator that tells you how many classes you can safely miss or must attend to hit 75%." />
+  <title>BunkBuddy — Smart Student Attendance Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow--lime"></div>
+    <div class="glow glow--indigo"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary Navigation">
+      <a href="#top" class="brand" aria-label="BunkBuddy Home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
+            <rect x="4" y="4" width="24" height="24" rx="7" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M10.5 16.5L14.2 20.2L21.8 11.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">Bunk<span class="brand__accent">Buddy</span></span>
+      </a>
+
+      <button
+        type="button"
+        class="nav__toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="navLinks"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#calculator" class="nav__link">Calculator</a></li>
+        <li><a href="#subjects" class="nav__link">Subjects</a></li>
+        <li><a href="#how-it-works" class="nav__link">How It Works</a></li>
+        <li class="nav__badge-item">
+          <span class="target-chip">
+            <span class="target-chip__dot" aria-hidden="true"></span>
+            75% Rule
+          </span>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Header -->
+    <section class="hero container" aria-labelledby="heroTitle">
+      <div class="hero__content">
+        <div class="hero__pill">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+            <path d="M8 1.5L9.8 5.2L13.9 5.8L10.95 8.7L11.65 12.8L8 10.85L4.35 12.8L5.05 8.7L2.1 5.8L6.2 5.2L8 1.5Z" fill="currentColor"/>
+          </svg>
+          Smart Attendance Dashboard
+        </div>
+        <h1 class="hero__title" id="heroTitle">
+          Know every skip. <span class="text-lime">Own your 75%.</span>
+        </h1>
+        <p class="hero__tagline">
+          Your attendance. Your freedom. Your calculations.
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Calculator Section -->
+    <section class="section container" id="calculator" aria-labelledby="calcHeading">
+      <div class="dashboard-grid">
+        <!-- Input Card -->
+        <article class="card card--input">
+          <div class="card__header">
+            <div>
+              <h2 class="card__title" id="calcHeading">Attendance Calculator</h2>
+              <p class="card__subtitle">Enter whole numbers to calculate instantly.</p>
+            </div>
+            <span class="step-tag">Live</span>
+          </div>
+
+          <form id="calculatorForm" novalidate>
+            <div class="field">
+              <label for="totalClasses" class="field__label">Total Classes Held</label>
+              <div class="field__control">
+                <input
+                  type="text"
+                  id="totalClasses"
+                  name="totalClasses"
+                  class="field__input"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  placeholder="e.g. 40"
+                  aria-describedby="totalClassesError"
+                />
+                <span class="field__unit" aria-hidden="true">held</span>
+              </div>
+              <p class="field__error" id="totalClassesError" role="alert" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="attendedClasses" class="field__label">Classes Attended</label>
+              <div class="field__control">
+                <input
+                  type="text"
+                  id="attendedClasses"
+                  name="attendedClasses"
+                  class="field__input"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  placeholder="e.g. 35"
+                  aria-describedby="attendedClassesError"
+                />
+                <span class="field__unit" aria-hidden="true">present</span>
+              </div>
+              <p class="field__error" id="attendedClassesError" role="alert" aria-live="polite"></p>
+            </div>
+
+            <p class="form-alert" id="calculatorFormAlert" role="alert" aria-live="polite" hidden></p>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary" id="calculateBtn">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                  <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Calculate Attendance
+              </button>
+              <button type="button" class="btn btn--ghost" id="resetBtn">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <path d="M3.5 10A6.5 6.5 0 1 1 5.4 14.6M3.5 10V5.5M3.5 10H8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Reset
+              </button>
+            </div>
+          </form>
+
+          <div class="presets">
+            <span class="presets__label">Try an example:</span>
+            <div class="presets__list" role="group" aria-label="Sample attendance values">
+              <button type="button" class="preset-chip" data-attended="35" data-total="40">35 / 40</button>
+              <button type="button" class="preset-chip" data-attended="30" data-total="40">30 / 40</button>
+              <button type="button" class="preset-chip" data-attended="25" data-total="40">25 / 40</button>
+              <button type="button" class="preset-chip" data-attended="20" data-total="40">20 / 40</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Result Card -->
+        <article class="card card--result" id="resultCard" aria-live="polite">
+          <div class="card__header">
+            <div>
+              <h2 class="card__title">Attendance Overview</h2>
+              <p class="card__subtitle">Target threshold: <strong class="text-white">75.0%</strong></p>
+            </div>
+            <span class="status-badge status-badge--idle" id="statusBadge">Awaiting Input</span>
+          </div>
+
+          <div class="result-visual">
+            <div class="gauge" id="attendanceGauge" role="img" aria-label="Attendance percentage gauge with 75% target marker">
+              <svg class="gauge__svg" viewBox="0 0 220 220">
+                <defs>
+                  <linearGradient id="gaugeLime" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#d4ff70"/>
+                    <stop offset="100%" stop-color="#9ee823"/>
+                  </linearGradient>
+                  <linearGradient id="gaugeAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fde047"/>
+                    <stop offset="100%" stop-color="#f59e0b"/>
+                  </linearGradient>
+                  <linearGradient id="gaugeDanger" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff8596"/>
+                    <stop offset="100%" stop-color="#ff4560"/>
+                  </linearGradient>
+                </defs>
+                <!-- Background track -->
+                <circle class="gauge__track" cx="110" cy="110" r="90" />
+                <!-- Active arc -->
+                <circle class="gauge__progress" id="gaugeProgress" cx="110" cy="110" r="90" />
+                <!-- 75% target marker notch: SVG is rotated -90deg, so 12 o'clock (110,20) lands at 9 o'clock (75% clockwise) -->
+                <line class="gauge__marker" x1="110" y1="12" x2="110" y2="28" />
+                <circle class="gauge__marker-dot" cx="110" cy="20" r="3.5" />
+              </svg>
+              <span class="gauge__marker-label">75%</span>
+              <div class="gauge__center">
+                <span class="gauge__value" id="percentageValue">--%</span>
+                <span class="gauge__label" id="percentageLabel">Enter classes</span>
+              </div>
+            </div>
+
+            <div class="verdict-box verdict-box--idle" id="verdictBox">
+              <div class="verdict-box__eyebrow" id="verdictEyebrow">Ready to calculate</div>
+              <p class="verdict-box__headline" id="verdictHeadline">
+                Enter your total and attended classes to see your safe skip margin or recovery plan.
+              </p>
+              <p class="verdict-box__detail" id="verdictDetail">
+                Results update automatically as you type, using the exact 75% attendance formula.
+              </p>
+            </div>
+          </div>
+
+          <!-- Linear progress bar with 75% marker -->
+          <div class="linear-meter">
+            <div class="linear-meter__labels">
+              <span>0%</span>
+              <span class="linear-meter__target-text">75% Target</span>
+              <span>100%</span>
+            </div>
+            <div class="linear-meter__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="linearProgressBar">
+              <div class="linear-meter__fill" id="linearFill"></div>
+              <div class="linear-meter__marker" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- 4 Metric Tiles -->
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <span class="stat-tile__label">Current %</span>
+              <span class="stat-tile__value" id="statPercentage">--</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile__label">Total</span>
+              <span class="stat-tile__value" id="statTotal">--</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile__label">Attended</span>
+              <span class="stat-tile__value text-lime" id="statAttended">--</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile__label">Missed</span>
+              <span class="stat-tile__value" id="statMissed">--</span>
+            </div>
+          </div>
+
+          <div class="result-footer" id="resultFooter" hidden>
+            <button type="button" class="btn btn--secondary btn--sm" id="quickSaveSubjectBtn">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Save to Subject Tracker
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Multi-Subject Tracker Section -->
+    <section class="section container" id="subjects" aria-labelledby="subjectsHeading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Multi-Subject Tracker</span>
+          <h2 class="section-title" id="subjectsHeading">Track every course in one view</h2>
+          <p class="section-subtitle">
+            Combined attendance is calculated from the <strong>sum of all classes</strong>, never an unweighted average of percentages.
+          </p>
+        </div>
+
+        <div class="clear-control" id="clearAllControl">
+          <button type="button" class="btn btn--danger-ghost btn--sm" id="clearAllBtn" hidden>
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+              <path d="M4.5 6H15.5M8 6V4.5H12V6M6.5 6L7.2 15.5H12.8L13.5 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Clear All
+          </button>
+          <div class="confirm-strip" id="clearConfirmStrip" hidden>
+            <span>Delete all subjects?</span>
+            <button type="button" class="btn btn--danger btn--xs" id="confirmClearBtn">Yes, clear</button>
+            <button type="button" class="btn btn--ghost btn--xs" id="cancelClearBtn">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Combined Summary -->
+      <article class="card combined-card" id="combinedSummaryCard" aria-live="polite">
+        <div class="combined-card__main">
+          <div>
+            <div class="combined-card__eyebrow">Overall Combined Attendance</div>
+            <div class="combined-card__score-row">
+              <span class="combined-card__percent" id="combinedPercent">--%</span>
+              <span class="status-badge status-badge--idle" id="combinedStatusBadge">No Subjects</span>
+            </div>
+            <p class="combined-card__message" id="combinedMessage">
+              Add subjects below to see your true weighted attendance across all classes.
+            </p>
+          </div>
+
+          <div class="combined-stats">
+            <div class="combined-stat">
+              <span class="combined-stat__label">Subjects</span>
+              <span class="combined-stat__value" id="combinedCount">0</span>
+            </div>
+            <div class="combined-stat">
+              <span class="combined-stat__label">Total Held</span>
+              <span class="combined-stat__value" id="combinedTotal">0</span>
+            </div>
+            <div class="combined-stat">
+              <span class="combined-stat__label">Attended</span>
+              <span class="combined-stat__value text-lime" id="combinedAttended">0</span>
+            </div>
+            <div class="combined-stat">
+              <span class="combined-stat__label">Missed</span>
+              <span class="combined-stat__value" id="combinedMissed">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="linear-meter combined-meter">
+          <div class="linear-meter__track">
+            <div class="linear-meter__fill" id="combinedFill"></div>
+            <div class="linear-meter__marker" aria-hidden="true"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Add Subject Form -->
+      <article class="card subject-form-card">
+        <form id="subjectForm" class="subject-form" novalidate>
+          <div class="field subject-form__name">
+            <label for="subjectName" class="field__label">Subject Name</label>
+            <input
+              type="text"
+              id="subjectName"
+              class="field__input field__input--plain"
+              maxlength="40"
+              placeholder="e.g. Data Structures"
+              autocomplete="off"
+              aria-describedby="subjectNameError"
+            />
+            <p class="field__error" id="subjectNameError" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="subjectTotal" class="field__label">Total Held</label>
+            <input
+              type="text"
+              id="subjectTotal"
+              class="field__input field__input--plain"
+              inputmode="numeric"
+              placeholder="e.g. 30"
+              autocomplete="off"
+              aria-describedby="subjectTotalError"
+            />
+            <p class="field__error" id="subjectTotalError" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="subjectAttended" class="field__label">Attended</label>
+            <input
+              type="text"
+              id="subjectAttended"
+              class="field__input field__input--plain"
+              inputmode="numeric"
+              placeholder="e.g. 24"
+              autocomplete="off"
+              aria-describedby="subjectAttendedError"
+            />
+            <p class="field__error" id="subjectAttendedError" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="subject-form__submit">
+            <button type="submit" class="btn btn--primary" id="addSubjectBtn">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              Add Subject
+            </button>
+          </div>
+        </form>
+        <p class="form-alert" id="subjectFormAlert" role="alert" aria-live="polite" hidden></p>
+      </article>
+
+      <!-- Subjects Grid -->
+      <div class="subjects-grid" id="subjectsList" aria-label="Tracked subjects"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="subjectsEmptyState">
+        <div class="empty-state__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+            <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H17.5A2.5 2.5 0 0 1 20 6.5V17.5A2.5 2.5 0 0 1 17.5 20H6.5A2.5 2.5 0 0 1 4 17.5V6.5Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M8.5 9.5H15.5M8.5 13H13.5M8.5 16.5H11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="empty-state__title">No subjects tracked yet</h3>
+        <p class="empty-state__desc">
+          The main calculator works great on its own. Add your courses whenever you want a saved semester overview with combined 75% tracking.
+        </p>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section container" id="how-it-works" aria-labelledby="howHeading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Transparent Math</span>
+          <h2 class="section-title" id="howHeading">How BunkBuddy calculates your freedom</h2>
+        </div>
+      </div>
+
+      <div class="formula-grid">
+        <article class="card formula-card">
+          <span class="formula-card__tag">Formula 01</span>
+          <h3 class="formula-card__title">Current Percentage</h3>
+          <code class="formula-card__code">(attended / total) × 100</code>
+          <p class="formula-card__desc">
+            Calculated directly from whole class counts. For multi-subject tracking, BunkBuddy sums all attended and held classes first.
+          </p>
+        </article>
+
+        <article class="card formula-card">
+          <span class="formula-card__tag formula-card__tag--lime">Above 75%</span>
+          <h3 class="formula-card__title">Safe Classes to Miss</h3>
+          <code class="formula-card__code">Math.floor((4 × attended / 3) − total)</code>
+          <p class="formula-card__desc">
+            Shows the maximum extra classes you can miss while staying at or above 75%. At exactly 75%, safe misses are 0.
+          </p>
+        </article>
+
+        <article class="card formula-card">
+          <span class="formula-card__tag formula-card__tag--danger">Below 75%</span>
+          <h3 class="formula-card__title">Consecutive Classes Needed</h3>
+          <code class="formula-card__code">(3 × total) − (4 × attended)</code>
+          <p class="formula-card__desc">
+            Computes the exact streak of upcoming classes you must attend without missing any to climb back to 75%.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="brand__text">Bunk<span class="brand__accent">Buddy</span></span>
+        <span class="site-footer__tagline">Your attendance. Your freedom. Your calculations.</span>
+      </div>
+      <a href="#top" class="site-footer__top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
