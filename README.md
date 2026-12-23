@@ -82,11 +82,14 @@ Then visit `http://localhost:8000` in your browser.
 
 ## Screenshots
 
- Desktop Dashboard Multi-Subject Tracker 
+ Desktop Dashboard 
+ 
  <img width="1031" height="672" alt="image" src="https://github.com/user-attachments/assets/4e4583e5-a52b-4a64-aa8f-f9680140f446" /> 
  
  Calculation
+ 
  <img width="1111" height="503" alt="image" src="https://github.com/user-attachments/assets/7d9d46bd-9e27-470e-861e-e1d48648a30d" />  
 
  Multi-Subject Tracker
+ 
  <img width="1051" height="660" alt="image" src="https://github.com/user-attachments/assets/a1897e09-2f41-4a92-8da7-16c90dc62bc7" /> 
