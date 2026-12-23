@@ -86,4 +86,5 @@ Then visit `http://localhost:8000` in your browser.
 
 | Desktop Dashboard | Mobile View | Multi-Subject Tracker |
 | :---: | :---: | :---: |
-| *Screenshot placeholder (`docs/desktop.png`)* | *Screenshot placeholder (`docs/mobile.png`)* | *Screenshot placeholder (`docs/tracker.png`)* |
+| *<img width="1124" height="634" alt="image" src="https://github.com/user-attachments/assets/3b9bff8c-3c7f-4527-b1d1-0413859a6963" />
+ (`docs/desktop.png`)* | *Screenshot placeholder (`docs/mobile.png`)* | *Screenshot placeholder (`docs/tracker.png`)* |
